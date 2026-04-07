@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #222;
+        }
+        .receipt-box {
+            max-width: 700px;
+            margin: auto;
+            border: 1px solid #ddd;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .row {
+            margin-bottom: 12px;
+        }
+        .label {
+            font-weight: bold;
+            display: inline-block;
+            width: 180px;
+        }
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="receipt-box">
+    <h1>Payment Receipt</h1>
+
+    <div class="row"><span class="label">Payment ID:</span> <span th:text="${receipt.paymentId}"></span></div>
+    <div class="row"><span class="label">Payment Reference:</span> <span th:text="${receipt.paymentReference}"></span></div>
+    <div class="row"><span class="label">Invoice Number:</span> <span th:text="${receipt.invoiceNumber}"></span></div>
+    <div class="row"><span class="label">Student Name:</span> <span th:text="${receipt.studentName}"></span></div>
+    <div class="row"><span class="label">Fee Category:</span> <span th:text="${receipt.feeCategory}"></span></div>
+    <div class="row"><span class="label">Amount:</span> <span th:text="${receipt.currency + ' ' + receipt.amount}"></span></div>
+    <div class="row"><span class="label">Payment Date:</span> <span th:text="${receipt.paymentDate}"></span></div>
+    <div class="row"><span class="label">Status:</span> <span class="status" th:text="${receipt.status}"></span></div>
+</div>
+</body>
+</html>
